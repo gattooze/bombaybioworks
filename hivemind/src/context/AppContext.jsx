@@ -17,7 +17,7 @@ export function AppProvider({ user, children }) {
   // Events and audit fields record the signed-in email (rules check it), else the local name.
   const repo = useMemo(() => makeRepo(store, user?.email || me), [store, user, me]);
 
-  const [data, setData] = useState({ people: [], notes: [], tasks: [], organisations: [], observations: [], deals: [], samples: [], commitments: [] });
+  const [data, setData] = useState({ people: [], notes: [], tasks: [], organisations: [], observations: [], deals: [], samples: [], commitments: [], outbox: [], approvals: [] });
   const [loading, setLoading] = useState(true);
 
   // Global modals (note + task editors are app-level since they open from anywhere)
@@ -29,7 +29,7 @@ export function AppProvider({ user, children }) {
     try {
       // CRM collections are optional: an older local store or a rules error must not blank the app.
       const soft = (c) => store.list(c).catch(e => { console.warn(`load ${c} failed`, e); return []; });
-      const [people, notes, tasks, organisations, observations, deals, samples, commitments] = await Promise.all([
+      const [people, notes, tasks, organisations, observations, deals, samples, commitments, outbox, approvals] = await Promise.all([
         store.list('people'),
         store.list('notes'),
         store.list('tasks'),
@@ -38,8 +38,10 @@ export function AppProvider({ user, children }) {
         soft('deals'),
         soft('samples'),
         soft('commitments'),
+        soft('outbox'),
+        soft('approvals'),
       ]);
-      setData({ people, notes, tasks, organisations, observations, deals, samples, commitments });
+      setData({ people, notes, tasks, organisations, observations, deals, samples, commitments, outbox, approvals });
     } catch (e) {
       console.error('reload failed', e);
     }
@@ -65,7 +67,7 @@ export function AppProvider({ user, children }) {
   const updateOrg = (id, patch, summary) => guarded(() => repo.update('organisation', id, patch, { summary }));
   // Generic CRM writes (deal, sample, commitment): validated and logged by the repo.
   const saveObj = (type, o) => guarded(() => repo.save(type, { created_by: repo.actor, ...o }));
-  const updateObj = (type, id, patch, summary) => guarded(() => repo.update(type, id, patch, { summary }));
+  const updateObj = (type, id, patch, summary, verb) => guarded(() => repo.update(type, id, patch, { summary, ...(verb ? { verb } : {}) }));
   const mergeRecords = (type, winnerId, loserId, picks) => guarded(() => repo.merge(type, winnerId, loserId, picks));
   const acceptObservation = (id, target) => guarded(() => repo.acceptObservation(id, target));
   const rejectObservation = (id, reason) => guarded(() => repo.rejectObservation(id, { reason }));
