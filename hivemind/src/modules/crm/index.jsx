@@ -142,7 +142,12 @@ function PersonDetail({ person, onEdit, onClose, onMerge }) {
         </div>
         <div>
           <Eyebrow className="mb-1">Contact</Eyebrow>
-          {person.email && <a href={`mailto:${person.email}`} className="block hover:underline" style={{ color: 'var(--p)' }}>{person.email}</a>}
+          {person.email && (
+            <span className="flex items-center gap-2">
+              <span style={{ color: 'var(--tx)' }}>{person.email}</span>
+              <button onClick={() => { onClose(); navigate('/outbox?to=' + person.id); }} className="text-xs font-medium hover:underline" style={{ color: 'var(--p)' }}>Email from founders@</button>
+            </span>
+          )}
           {person.phone && <span className="block" style={{ color: 'var(--tx)' }}>{person.phone}</span>}
           {!person.email && !person.phone && <span style={{ color: 'var(--tx3)' }}>No email or phone</span>}
         </div>

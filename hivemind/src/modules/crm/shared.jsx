@@ -48,6 +48,7 @@ export function CrmNav() {
     { to: '/crm/follow-ups', label: 'Follow-ups', count: followUps },
     { to: '/crm/duplicates', label: 'Duplicates', count: dups },
     { to: '/inbox', label: 'Review inbox', count: pending },
+    { to: '/outbox', label: 'Outbox', count: (data.outbox || []).filter(m => m.status === 'draft' && !m.archived).length },
   ];
   return (
     <nav className="flex gap-1 mb-5 overflow-x-auto -mx-1 px-1" aria-label="CRM">

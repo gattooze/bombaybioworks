@@ -13,6 +13,7 @@ const DupsView     = lazy(() => import('./modules/crm/Duplicates.jsx'));
 const PipesView     = lazy(() => import('./modules/crm/Pipelines.jsx'));
 const SamplesView   = lazy(() => import('./modules/crm/Samples.jsx'));
 const FollowView    = lazy(() => import('./modules/crm/FollowUps.jsx'));
+const OutboxView    = lazy(() => import('./modules/outbox/index.jsx'));
 const InboxView    = lazy(() => import('./modules/inbox/index.jsx'));
 const TimelineView = lazy(() => import('./modules/timeline/index.jsx'));
 const SettingsView = lazy(() => import('./modules/settings/index.jsx'));
@@ -41,6 +42,7 @@ export default function App() {
               <Route path="crm/pipelines" element={<Suspense fallback={<Loading />}><PipesView /></Suspense>} />
               <Route path="crm/samples" element={<Suspense fallback={<Loading />}><SamplesView /></Suspense>} />
               <Route path="crm/follow-ups" element={<Suspense fallback={<Loading />}><FollowView /></Suspense>} />
+              <Route path="outbox" element={<Suspense fallback={<Loading />}><OutboxView /></Suspense>} />
               <Route path="inbox" element={<Suspense fallback={<Loading />}><InboxView /></Suspense>} />
               <Route path="timeline" element={<Suspense fallback={<Loading />}><TimelineView /></Suspense>} />
               <Route path="settings" element={<Suspense fallback={<Loading />}><SettingsView /></Suspense>} />

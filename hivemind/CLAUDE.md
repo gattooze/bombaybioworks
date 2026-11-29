@@ -50,6 +50,18 @@ These are human actions in the app; the MCP server does not expose them.
 
 Assistant behaviour lives in `assistant/INSTRUCTIONS.md`.
 
+## Email (mailer)
+`mailer/` is a Cloud Run service (`hivemind-mailer`) that Cloud Scheduler calls every minute.
+It sends `outbox` email from founders@bombaybioworks.com through the Gmail API, using
+domain-wide delegation limited to `gmail.send`, with no key file (the service account signs its
+own JWT). `mailer/src/policy.js` decides what may go: Pratik's approval for any recipient, any
+founder's for internal-only mail, or a live standing approval (category, recipient list or
+@domain, send cap, expiry, not revoked). Each sent email is logged as an `email` interaction.
+A send that dies midway is marked failed, never resent automatically.
+Deploy: `bash hivemind/mailer/deploy.sh` in Cloud Shell, then add the printed client ID with the
+gmail.send scope under Google Admin > Security > API controls > Domain-wide delegation.
+App screen: `/outbox`. Tests: `tests/mailer.test.js`.
+
 ## Access
 Auto-approved: connect@pratikagarwal.com (admin), mukundkhetan@gmail.com, karan@mbplgroup.com,
 any @bombaybioworks.com address. Others need a `_access/{uid}` doc (Firebase console).

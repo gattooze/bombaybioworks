@@ -1,0 +1,13 @@
+{
+  "name": "hivemind-mailer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sends approved Hivemind outbox email from founders@bombaybioworks.com through the Gmail API",
+  "scripts": { "start": "node src/http.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "zod": "^3.25.76"
+  }
+}

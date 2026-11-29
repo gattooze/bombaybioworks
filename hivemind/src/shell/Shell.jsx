@@ -20,6 +20,7 @@ const ROUTE_LABELS = {
   '/crm/samples': 'CRM',
   '/crm/follow-ups': 'CRM',
   '/inbox':   'Review inbox',
+  '/outbox':  'Outbox',
   '/tasks':   'Tasks',
   '/timeline':'Timeline',
   '/settings':'Settings',
